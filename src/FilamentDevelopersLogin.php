@@ -24,8 +24,14 @@ class FilamentDevelopersLogin
             session()->forget('password_hash_'.$panel->getAuthGuard());
         }
 
+        $query = (new ($plugin->getModelClass()))->newQuery();
+
+        if ($modifyQueryUsing = $plugin->getModifyQueryUsing()) {
+            $query = $modifyQueryUsing($query) ?? $query;
+        }
+
         /** @var ?\Illuminate\Contracts\Auth\Authenticatable $model */
-        $model = (new ($plugin->getModelClass()))
+        $model = $query
             ->where($plugin->getColumn(), $credentials)
             ->first();
 

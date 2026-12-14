@@ -35,6 +35,8 @@ class FilamentDeveloperLoginsPlugin implements Plugin
 
     public string $column = 'email';
 
+    public ?Closure $modifyQueryUsing = null;
+
     public function __construct()
     {
         $this->modelClass = config('auth.providers.users.model') ?? User::class;
@@ -150,6 +152,24 @@ class FilamentDeveloperLoginsPlugin implements Plugin
     public function getColumn(): string
     {
         return $this->column;
+    }
+
+    /**
+     * Modify the query used to look up the user being logged in, e.g. to
+     * remove a tenant global scope:
+     *
+     *     ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScope('user_team'))
+     */
+    public function modifyQueryUsing(?Closure $callback): static
+    {
+        $this->modifyQueryUsing = $callback;
+
+        return $this;
+    }
+
+    public function getModifyQueryUsing(): ?Closure
+    {
+        return $this->modifyQueryUsing;
     }
 
     /**

@@ -120,6 +120,19 @@ FilamentDeveloperLoginsPlugin::make()
     ->redirectTo(fn () => route('custom.route'))
 ```
 
+### modifyQueryUsing()
+
+By default, the user is looked up with a plain query on the model. If your model has global scopes that would hide the user you want to log in as (for example a tenant scope), you can modify the lookup query:
+
+```php
+use Illuminate\Database\Eloquent\Builder;
+
+FilamentDeveloperLoginsPlugin::make()
+    ->modifyQueryUsing(fn (Builder $query) => $query->withoutGlobalScope('user_team'))
+```
+
+The callback receives the Eloquent query builder before the credential condition is added, and may return the modified builder or modify it in place.
+
 ## Testing
 
 ```bash
