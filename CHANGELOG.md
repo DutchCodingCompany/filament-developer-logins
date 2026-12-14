@@ -2,6 +2,11 @@
 
 All notable changes to `dutchcodingcompany/developer-logins` will be documented in this file.
 
+## 2.2.0 - 2026-12-14
+
+- Chore/fix workflow matrix by @bramr94 in https://github.com/DutchCodingCompany/filament-developer-logins/pull/62
+- Add modifyQueryUsing() hook for the user lookup query by @rabbybubun in https://github.com/DutchCodingCompany/filament-developer-logins/pull/61
+
 ## 2.1.0 - 2026-01-20
 
 - Feature/add php 85 to workflow by @bramr94 in https://github.com/DutchCodingCompany/filament-developer-logins/pull/50
