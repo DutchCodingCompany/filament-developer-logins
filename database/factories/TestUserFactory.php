@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
+/**
+ * @extends Factory<TestUser>
+ */
 class TestUserFactory extends Factory
 {
     protected $model = TestUser::class;
