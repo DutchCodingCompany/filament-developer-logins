@@ -8,6 +8,10 @@ use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
+/**
+ * @property string $email
+ * @property bool $is_admin
+ */
 class TestUser extends Model implements Authenticatable, FilamentUser
 {
     /**
